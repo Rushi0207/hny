@@ -567,125 +567,6 @@
       gap: 10px;
     }
 
-    /* Love Letter Envelope */
-    .envelope-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .envelope-stage {
-      position: relative;
-      width: min(100%, 460px);
-      height: 270px;
-      cursor: pointer;
-      perspective: 1000px;
-      margin: 8px auto 16px;
-    }
-    .env-body {
-      position: absolute;
-      inset: 0;
-      border-radius: 22px;
-      background: linear-gradient(155deg, #2b1433 0%, #1d0c26 100%);
-      border: 1.5px solid rgba(245, 214, 155, 0.34);
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(242, 164, 184, 0.14);
-      overflow: hidden;
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-    }
-    .envelope-stage:hover .env-body {
-      transform: translateY(-4px);
-      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.62), 0 0 54px rgba(242, 164, 184, 0.24);
-    }
-    .env-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 58%;
-      background: linear-gradient(180deg, #3c1c44 0%, #2a1232 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform-origin: top center;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-      border-top: 1px solid rgba(245, 214, 155, 0.35);
-      z-index: 3;
-    }
-    .envelope-stage.opening .env-flap {
-      transform: rotateX(175deg);
-    }
-    .env-sheet {
-      position: absolute;
-      left: 8%;
-      right: 8%;
-      bottom: 14px;
-      height: 70%;
-      background: linear-gradient(180deg, #fff9f4 0%, #f5e6e9 100%);
-      border-radius: 14px;
-      padding: 20px;
-      color: #3d1d34;
-      text-align: center;
-      z-index: 2;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    .envelope-stage.opening .env-sheet {
-      transform: translateY(-58px);
-    }
-    .env-sheet .mini-script {
-      font-family: var(--font-script);
-      font-size: 2rem;
-      color: #b44f72;
-      line-height: 1.1;
-    }
-    .env-sheet small {
-      color: #7c526e;
-      font-size: 0.78rem;
-      margin-top: 6px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-    .env-front-pocket {
-      position: absolute;
-      inset: 0;
-      border-radius: 22px;
-      background:
-        linear-gradient(215deg, rgba(61, 28, 69, 0.94) 50%, transparent 50%),
-        linear-gradient(145deg, rgba(53, 24, 62, 0.94) 50%, transparent 50%);
-      clip-path: polygon(0 28%, 50% 62%, 100% 28%, 100% 100%, 0 100%);
-      z-index: 4;
-      pointer-events: none;
-    }
-    .wax-seal {
-      position: absolute;
-      left: 50%;
-      top: 56%;
-      transform: translate(-50%, -50%);
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 32%, #f49eb5, #be4d6e 68%, #832945 100%);
-      border: 2px solid rgba(245, 214, 155, 0.65);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.35);
-      z-index: 5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-serif);
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--ivory);
-      transition: transform 0.3s ease, opacity 0.4s ease;
-    }
-    .envelope-stage:hover .wax-seal {
-      transform: translate(-50%, -50%) scale(1.08);
-    }
-    .envelope-stage.opening .wax-seal {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.75);
-    }
-
     /* Sweet Popup Cards ("Open When...") */
     .notes-grid {
       display: grid;
@@ -1147,28 +1028,6 @@
       transform: rotate(90deg);
     }
 
-    .letter-paper {
-      font-family: var(--font-serif);
-      font-size: 1.18rem;
-      line-height: 1.72;
-      color: #f9eee6;
-    }
-    .letter-paper p { margin: 0 0 14px; }
-    .letter-salutation {
-      font-family: var(--font-script);
-      font-size: 2.3rem;
-      color: var(--rose);
-      margin-bottom: 10px;
-      display: block;
-    }
-    .letter-sign {
-      margin-top: 22px;
-      font-family: var(--font-script);
-      font-size: 2.05rem;
-      color: var(--gold);
-      display: block;
-    }
-
     .ticket-box {
       margin-top: 18px;
       padding: 16px 18px;
@@ -1427,7 +1286,6 @@
       .memory-card.wide { grid-column: span 1; }
       .modal-card { padding: 28px 20px 24px; }
       .wishes-panel { padding: 24px 18px; }
-      .envelope-stage { height: 225px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1462,7 +1320,6 @@
     <a href="#top" class="brand">✨ 2027</a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#countdown">Countdown</a>
-      <a href="#letter">Letter</a>
       <a href="#notes">Notes</a>
       <a href="#memories">Memories</a>
       <a href="#wishes">Wishes</a>
@@ -1486,7 +1343,7 @@
           Thank you for filling my 2026 with quiet evening walks, effortless smiles, and the warmest comfort. Here's to stepping into 2027 hand in hand—with softer mornings, bigger wins, and countless memories still ahead of us. ✨
         </p>
         <div class="hero-ctas">
-          <button class="btn btn-primary" id="hero-letter-btn">Read My Letter 💌</button>
+          <a href="#notes" class="btn btn-primary">Open Surprises 🎁</a>
           <button class="btn btn-glass" id="hero-celebrate-btn">Celebrate Together 🎆</button>
         </div>
         <div class="hero-stats">
@@ -1527,29 +1384,6 @@
           <button class="btn btn-glass btn-sm" id="btn-midnight-preview">Preview Midnight Celebration 🥂</button>
           <button class="btn btn-glass btn-sm" id="btn-hug">Send a Virtual Hug 🤗</button>
         </div>
-      </div>
-    </section>
-
-    <!-- Sealed Love Letter -->
-    <section id="letter" class="reveal">
-      <div class="section-header">
-        <div class="eyebrow">💌 Sealed For You</div>
-        <h2 class="section-title">A New Year Letter from <span class="script" data-sender>Rushikesh</span></h2>
-        <p class="section-sub">Tap the wax seal below whenever you're ready to open the note. ❤️</p>
-      </div>
-
-      <div class="envelope-wrap">
-        <div class="envelope-stage" id="envelope-trigger" role="button" tabindex="0" aria-label="Open sealed love letter">
-          <div class="env-body"></div>
-          <div class="env-sheet">
-            <span class="mini-script">Dearest <span data-partner>My Love</span></span>
-            <small>Tap to read your New Year note ✨</small>
-          </div>
-          <div class="env-front-pocket"></div>
-          <div class="env-flap"></div>
-          <div class="wax-seal" id="wax-seal">R ♥</div>
-        </div>
-        <button class="btn btn-glass btn-sm" id="open-letter-btn">Unseal Letter 💌</button>
       </div>
     </section>
 
@@ -1634,7 +1468,7 @@
     </div>
   </footer>
 
-  <!-- Reusable Generic Modal (Love Letter / Surprise Notes / Midnight Celebration / Star Wish) -->
+  <!-- Reusable Generic Modal (Surprise Notes / Midnight Celebration / Star Wish) -->
   <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-card" id="modal-card">
       <button class="modal-close" id="modal-close" aria-label="Close popup">&times;</button>
@@ -1746,11 +1580,6 @@
         if (dateEl) dateEl.textContent = cfg.dateLabel;
         const tagEl = document.getElementById('hero-tagline');
         if (tagEl) tagEl.textContent = cfg.tagline;
-        const seal = document.getElementById('wax-seal');
-        if (seal) {
-          const initial = (cfg.sender || 'R').trim().charAt(0).toUpperCase() || 'R';
-          seal.textContent = initial + ' ♥';
-        }
         document.title = `Happy New Year 2027, ${cfg.partner} ✨`;
       }
 
@@ -2312,7 +2141,6 @@
         modalBackdrop.classList.remove('open');
         modalBackdrop.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('modal-open');
-        document.getElementById('envelope-trigger').classList.remove('opening');
       }
 
       document.getElementById('modal-close').addEventListener('click', closeModal);
@@ -2325,46 +2153,6 @@
           if (e.key === 'ArrowRight') stepLightbox(1);
         }
       });
-
-      /* ---------- Love Letter ---------- */
-      function showLetterModal() {
-        const env = document.getElementById('envelope-trigger');
-        env.classList.add('opening');
-        playArpeggio();
-        setTimeout(() => {
-          openModal(`
-            <div class="letter-paper">
-              <span class="letter-salutation">Dearest ${escapeHtml(cfg.partner)},</span>
-              <p>As 2026 quietly turns its final page, I just wanted to pause and tell you how genuinely grateful I am for you. Looking back at this year, it isn't the big noisy days I treasure most—it's the simple ones with you. Sitting side by side on a green park bench as the sun fades, sharing unhurried laughs, catching candid selfies, and feeling completely at ease just being myself around you.</p>
-              <p>You have a way of bringing calm warmth into ordinary evenings. Your smile genuinely changes the mood of the whole day, and the way you care—quietly, honestly, deeply—is something I never want to take for granted.</p>
-              <p>For 2027, my wish for you is peace of mind on busy days, fearless confidence in everything you chase, good health, steady laughter, and moments that make you proud of how far you've come. And through all of it, I hope I keep being someone who listens well, respects your dreams, and stands steadily in your corner.</p>
-              <p>Thank you for being my favorite part of 2026. I can't wait to see every memory 2027 has waiting for us. ✨</p>
-              <span class="letter-sign">Always cheering for you,<br/>${escapeHtml(cfg.sender)} ❤️</span>
-            </div>
-            <div style="text-align:center;margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-              <button class="btn btn-primary btn-sm" id="modal-hug-btn">Send a Virtual Hug 🤗</button>
-              <button class="btn btn-glass btn-sm" id="modal-fw-btn">Launch Fireworks 🎆</button>
-            </div>
-          `);
-          document.getElementById('modal-hug-btn').addEventListener('click', (e) => {
-            const r = e.target.getBoundingClientRect();
-            burstEmojis(r.left + r.width / 2, r.top, ['🤗', '💖', '💕', '✨'], 18);
-            playArpeggio();
-            showToast(`Sending the biggest, warmest New Year hug to ${cfg.partner} 🤗💖`);
-          });
-          document.getElementById('modal-fw-btn').addEventListener('click', () => {
-            launchGrandSalvo(5);
-            showToast('Lighting up the midnight sky for you 🎆✨');
-          });
-        }, 420);
-      }
-
-      document.getElementById('envelope-trigger').addEventListener('click', showLetterModal);
-      document.getElementById('envelope-trigger').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showLetterModal(); }
-      });
-      document.getElementById('open-letter-btn').addEventListener('click', showLetterModal);
-      document.getElementById('hero-letter-btn').addEventListener('click', showLetterModal);
 
       /* ---------- 6 "Open When" Surprise Popups ---------- */
       const SURPRISES = [
@@ -2677,7 +2465,7 @@
       });
 
       document.addEventListener('click', (e) => {
-        if (e.target.closest('button, a, input, textarea, .memory-card, .note-card, .envelope-stage, .polaroid-hero, .modal-card, .drawer, #curtain')) return;
+        if (e.target.closest('button, a, input, textarea, .memory-card, .note-card, .polaroid-hero, .modal-card, .drawer, #curtain')) return;
         launchFirework(e.clientX, Math.min(e.clientY, window.innerHeight * 0.55));
       });
 
